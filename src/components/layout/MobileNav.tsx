@@ -59,7 +59,12 @@ export function MobileNav({ tree }: { tree: CategoryNode[] }) {
           if (e.target === dialogRef.current) dialogRef.current?.close();
         }}
       >
-        <div className="mobile-drawer-panel">
+        <div
+          className="mobile-drawer-panel"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a")) dialogRef.current?.close();
+          }}
+        >
           <div className="mobile-drawer-head">
             <Logo />
             <button type="button" className="btn-icon" aria-label="بستن منو" onClick={() => dialogRef.current?.close()}>
@@ -105,7 +110,10 @@ export function MobileNav({ tree }: { tree: CategoryNode[] }) {
                 );
               })}
               <li className="mobile-nav-plain">
-                <Link href="/magazine">مجله آیریک</Link>
+                <Link href="/corporate">فروش سازمانی</Link>
+              </li>
+              <li className="mobile-nav-plain">
+                <Link href="/after-sales">خدمات پس از فروش</Link>
               </li>
               <li className="mobile-nav-plain">
                 <Link href="/about">درباره ما</Link>

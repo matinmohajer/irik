@@ -112,8 +112,11 @@ export async function getRelatedProducts(product: Product, limit = 4): Promise<P
 }
 
 export async function getFeaturedProducts(limit = 4): Promise<Product[]> {
-  const { products } = await getProducts({ sort: "best-selling", page: 1 });
-  return products.slice(0, limit);
+  if (isWooCommerceConfigured()) {
+    const { getFeaturedProducts: getWooFeatured } = await import("@/lib/woocommerce/products");
+    return getWooFeatured(limit);
+  }
+  return PRODUCTS.filter((product) => product.inStock && product.images.length && product.price > 0).slice(0, limit);
 }
 
 export async function getPosts(page = 1, categorySlug?: string): Promise<PostListResult> {

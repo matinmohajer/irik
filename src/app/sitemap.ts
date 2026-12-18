@@ -13,7 +13,11 @@ async function productUrls(): Promise<MetadataRoute.Sitemap> {
   do {
     const result = await getProducts({ page });
     for (const product of result.products) {
-      urls.push({ url: `${siteConfig.url}/product/${product.slug}` });
+      urls.push({
+        url: `${siteConfig.url}/product/${product.slug}`,
+        changeFrequency: "daily",
+        priority: 0.8,
+      });
     }
     totalPages = result.totalPages;
     page += 1;
@@ -28,7 +32,12 @@ async function postUrls(): Promise<MetadataRoute.Sitemap> {
   do {
     const result = await getPosts(page);
     for (const post of result.posts) {
-      urls.push({ url: `${siteConfig.url}/magazine/${post.slug}` });
+      urls.push({
+        url: `${siteConfig.url}/magazine/${post.slug}`,
+        lastModified: new Date(post.dateIso),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
     }
     totalPages = result.totalPages;
     page += 1;
@@ -37,18 +46,21 @@ async function postUrls(): Promise<MetadataRoute.Sitemap> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
   const staticUrls: MetadataRoute.Sitemap = [
-    { url: siteConfig.url, priority: 1 },
-    { url: `${siteConfig.url}/about`, priority: 0.5 },
-    { url: `${siteConfig.url}/magazine`, priority: 0.5 },
-    { url: `${siteConfig.url}/search`, priority: 0.3 },
+    { url: siteConfig.url, lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: `${siteConfig.url}/corporate`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${siteConfig.url}/after-sales`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteConfig.url}/magazine`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${siteConfig.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 
   try {
     const categories = await getCategories();
     const categoryUrls: MetadataRoute.Sitemap = categories.map((c) => ({
       url: `${siteConfig.url}/products/${c.slug}`,
-      priority: 0.7,
+      changeFrequency: "daily",
+      priority: c.parentSlug ? 0.7 : 0.8,
     }));
     const [products, posts] = await Promise.all([productUrls(), postUrls()]);
     return [...staticUrls, ...categoryUrls, ...products, ...posts];

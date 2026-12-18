@@ -32,6 +32,7 @@ export interface WooProduct {
   regular_price: string;
   sale_price: string;
   on_sale: boolean;
+  catalog_visibility?: "visible" | "catalog" | "search" | "hidden";
   stock_status: "instock" | "outofstock" | "onbackorder";
   average_rating: string;
   rating_count: number;

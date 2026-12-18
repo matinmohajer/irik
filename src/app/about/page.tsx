@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import { Icon } from "@/components/icons/Icon";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig, whatsappHref } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "درباره ما",
-  description: "درباره فروشگاه آیریک، آدرس، ساعات کاری، شرایط گارانتی و راه‌های تماس.",
-};
+export const metadata = buildPageMetadata({
+  title: "درباره ما و تماس با آیریک",
+  description:
+    "درباره آیریک پردازش نوین، تأمین‌کننده تخصصی سخت‌افزار شرکت‌ها و کاربران حرفه‌ای در اصفهان و سراسر ایران — آدرس، ساعات کاری، شرایط گارانتی و راه‌های تماس.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -14,13 +17,21 @@ export default function AboutPage() {
       <Breadcrumb items={[{ label: "آیریک", href: "/" }, { label: "درباره ما" }]} />
 
       <div className="container mag-hero">
-        <span className="eyebrow">درباره آیریک</span>
-        <h1>فروشگاهی که کنار متخصصان واقعی ایستاده</h1>
+        <span className="eyebrow">درباره آیریک پردازش نوین</span>
+        <h1>فروش و خدمات تجهیزات کامپیوتری در اصفهان</h1>
         <p className="tab-prose" style={{ marginTop: 14 }}>
-          آیریک از دل بازار بزرگ کامپیوتر اصفهان شروع شد؛ با بیش از ۵ سال سابقه فعالیت در این حوزه، هر روز با نیاز واقعی
-          مشتری‌ها روبه‌رو می‌شویم. تمرکز ما روی لپ‌تاپ، کامپیوتر، کنسول بازی و لوازم جانبی است — با انتخاب دقیق کالا، قیمت
-          شفاف و مشاوره‌ای که واقعاً به کارتان می‌آید.
+          آیریک از بازار بزرگ کامپیوتر اصفهان شروع به کار کرد؛ با بیش از ۵ سال سابقه در فروش و تأمین لپ‌تاپ، کامپیوتر، مانیتور،
+          تجهیزات شبکه و لوازم جانبی برای شرکت‌ها و کاربران حرفه‌ای. تمرکز ما انتخاب درست کالا، صدور پیش‌فاکتور و فاکتور رسمی،
+          آماده‌سازی فنی پیش از تحویل و پشتیبانی پس از فروش است.
         </p>
+        <div className="hero-ctas" style={{ marginTop: 22 }}>
+          <Link href="/corporate" className="btn btn-primary">
+            فروش سازمانی و تأمین شرکت‌ها
+          </Link>
+          <Link href="/after-sales" className="btn btn-ghost">
+            خدمات پس از فروش و گارانتی
+          </Link>
+        </div>
       </div>
 
       <div className="container section-tight">
@@ -29,7 +40,7 @@ export default function AboutPage() {
             <Icon name="pin" className="icon icon-lg" />
             <div>
               <strong className="bold" style={{ fontSize: "1rem" }}>
-                آدرس فروشگاه
+                آدرس فروشگاه و واحد پشتیبانی
               </strong>
               <p>
                 {siteConfig.address} — {siteConfig.hours}
@@ -55,7 +66,7 @@ export default function AboutPage() {
           <div className="trust-item">
             <Icon name="phone" />
             <div>
-              <strong>تلفن فروشگاه</strong>
+              <strong>تلفن فروشگاه و واحد سازمانی</strong>
               <p>
                 <a href={siteConfig.phoneHref} dir="ltr">
                   {siteConfig.phoneDisplay}
@@ -85,7 +96,7 @@ export default function AboutPage() {
               <strong>واتس‌اپ</strong>
               <p>
                 <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-                  سفارش و استعلام قیمت
+                  سفارش، پیش‌فاکتور و استعلام قیمت
                 </a>
               </p>
             </div>
@@ -95,24 +106,27 @@ export default function AboutPage() {
 
       <div className="container section-tight" id="warranty">
         <div className="section-head">
-          <h2 className="section-title">شرایط گارانتی</h2>
+          <h2 className="section-title">شرایط گارانتی و خدمات پس از فروش</h2>
+          <Link href="/after-sales" className="btn btn-ghost btn-sm">
+            مشاهده صفحه کامل خدمات پس از فروش
+          </Link>
         </div>
         <div className="tab-prose">
           <p>
-            تمامی کالاهای آیریک با ضمانت اصالت و گارانتی رسمی شرکتی عرضه می‌شوند. مدت و شرایط گارانتی بسته به برند و نوع کالا
-            متفاوت است و در صفحه هر محصول درج شده است.
+            تمامی کالاهای آیریک با ضمانت اصالت و گارانتی معتبر عرضه می‌شوند. علاوه بر پیگیری مستقیم امور گارانتی توسط تیم ما، خدمات
+            ارتقای سخت‌افزار (RAM/SSD)، تست پیش از تحویل و پشتیبانی فنی در محل (در شهر اصفهان) برای شرکت‌ها و خریداران فراهم است.
           </p>
         </div>
       </div>
 
       <div className="container section-tight" id="returns" style={{ paddingBottom: 64 }}>
         <div className="section-head">
-          <h2 className="section-title">مرجوعی کالا</h2>
+          <h2 className="section-title">مرجوعی و ۷ روز ضمانت تست</h2>
         </div>
         <div className="tab-prose">
           <p>
-            در صورت وجود ایراد فنی یا عدم مطابقت کالا با سفارش، تا ۷ روز پس از تحویل امکان مرجوعی یا تعویض کالا وجود دارد.
-            کالا باید بدون آسیب و همراه با جعبه و متعلقات اصلی بازگردانده شود.
+            در صورت وجود ایراد فنی یا عدم مطابقت کالا با سفارش، تا ۷ روز پس از تحویل امکان مرجوعی یا تعویض کالا وجود دارد. کالا باید بدون
+            آسیب فیزیکی و همراه با جعبه و متعلقات اصلی بازگردانده شود.
           </p>
         </div>
       </div>

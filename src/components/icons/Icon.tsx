@@ -4,6 +4,7 @@ export type IconName =
   | "star"
   | "star-o"
   | "chev-down"
+  | "arrow-left"
   | "chev-start"
   | "chev-end"
   | "check"
@@ -30,7 +31,13 @@ export type IconName =
   | "wifi"
   | "keyboard"
   | "mouse"
-  | "chip-brand";
+  | "chip-brand"
+  | "building"
+  | "file-text"
+  | "wrench"
+  | "award"
+  | "briefcase"
+  | "copy";
 
 export function Icon({
   name,

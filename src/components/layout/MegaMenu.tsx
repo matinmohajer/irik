@@ -17,7 +17,6 @@ import type { CategoryNode } from "@/lib/types";
 export function MegaMenu({ tree }: { tree: CategoryNode[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -29,18 +28,6 @@ export function MegaMenu({ tree }: { tree: CategoryNode[] }) {
     setPrevPathname(pathname);
     if (open) setOpen(false);
   }
-
-  const clearCloseTimer = () => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-  };
-
-  const scheduleClose = () => {
-    clearCloseTimer();
-    closeTimer.current = setTimeout(() => setOpen(false), 180);
-  };
 
   // close on outside click
   useEffect(() => {
@@ -64,11 +51,9 @@ export function MegaMenu({ tree }: { tree: CategoryNode[] }) {
       <ul className="mega-list">
         <li
           className="mega-item"
-          onMouseEnter={() => {
-            clearCloseTimer();
-            setOpen(true);
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
           }}
-          onMouseLeave={scheduleClose}
           onKeyDown={(e) => {
             if (e.key === "Escape") closeAndRefocus();
           }}
@@ -79,8 +64,9 @@ export function MegaMenu({ tree }: { tree: CategoryNode[] }) {
             className={`mega-trigger${productsCurrent ? " is-current" : ""}`}
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen((value) => !value)}
           >
+            <Icon name="grid" className="icon icon-sm" />
             محصولات
             <Icon name="chev-down" className="icon icon-sm mega-chevron" />
           </button>
@@ -110,8 +96,13 @@ export function MegaMenu({ tree }: { tree: CategoryNode[] }) {
           )}
         </li>
         <li className="mega-item mega-item-plain">
-          <Link href="/magazine" className={pathname.startsWith("/magazine") ? "is-current" : undefined}>
-            مجله آیریک
+          <Link href="/corporate" className={pathname.startsWith("/corporate") ? "is-current" : undefined}>
+            فروش سازمانی
+          </Link>
+        </li>
+        <li className="mega-item mega-item-plain">
+          <Link href="/after-sales" className={pathname.startsWith("/after-sales") ? "is-current" : undefined}>
+            خدمات پس از فروش
           </Link>
         </li>
         <li className="mega-item mega-item-plain">

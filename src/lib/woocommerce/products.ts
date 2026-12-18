@@ -78,6 +78,48 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   return raw ? mapWooProduct(raw) : null;
 }
 
+export async function getFeaturedProducts(limit: number): Promise<Product[]> {
+  if (limit <= 0) return [];
+
+  const selection = new Map<string, Product>();
+  const filters = { status: "publish", stock_status: "instock" };
+
+  function addProducts(items: WooProduct[], maxCount = limit) {
+    const target = Math.min(limit, selection.size + maxCount);
+    for (const item of items) {
+      if (selection.size >= target) break;
+      if (item.stock_status !== "instock" || !item.images[0]?.src) continue;
+      if (item.catalog_visibility === "hidden" || item.catalog_visibility === "search") continue;
+      const product = mapWooProduct(item);
+      if (product.price > 0) selection.set(product.id, product);
+    }
+  }
+
+  const featured = await wooFetch<WooProduct[]>("/products", {
+    ...filters,
+    featured: "true",
+    per_page: PER_PAGE,
+  });
+  addProducts(featured);
+
+  // Keep a mixed catalogue even when the latest import is an entire batch of one model.
+  if (selection.size < limit) {
+    const groups = ["laptop", "monitor", "parts", "storage"];
+    const categories = await Promise.all(groups.map(resolveCategoryIds));
+    const batches = await Promise.all(
+      categories.filter(Boolean).map((category) =>
+        wooFetch<WooProduct[]>("/products", { ...filters, category, min_price: 1, per_page: 8 })
+      )
+    );
+    for (const batch of batches) addProducts(batch, 1);
+    for (const batch of batches) addProducts(batch);
+  }
+  if (selection.size < limit) {
+    addProducts(await wooFetch<WooProduct[]>("/products", { ...filters, min_price: 1, per_page: PER_PAGE }));
+  }
+  return [...selection.values()];
+}
+
 export async function getRelatedProducts(product: Product, limit = 4): Promise<Product[]> {
   const { products } = await getProducts({ category: product.categorySlug, page: 1 });
   return products.filter((p) => p.id !== product.id).slice(0, limit);

@@ -27,6 +27,9 @@ export function IconSprite() {
         <symbol id="i-chev-down" viewBox="0 0 24 24">
           <polyline points="5,8.5 12,15.5 19,8.5" />
         </symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24">
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </symbol>
         <symbol id="i-chev-start" viewBox="0 0 24 24">
           <polyline points="15,5 8,12 15,19" />
         </symbol>
@@ -162,6 +165,41 @@ export function IconSprite() {
         <symbol id="i-chip-brand" viewBox="0 0 24 24">
           <rect x="5" y="5" width="14" height="14" rx="3" />
           <path d="M9 12h6M12 9v6" strokeWidth="1.4" />
+        </symbol>
+        <symbol id="i-building" viewBox="0 0 24 24">
+          <path d="M4 21V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 16 5v16" />
+          <path d="M16 10h3.5a1 1 0 0 1 1 1v10" />
+          <line x1="2" y1="21" x2="22" y2="21" />
+          <line x1="8" y1="8" x2="8.01" y2="8" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+          <line x1="8" y1="12" x2="8.01" y2="12" />
+          <line x1="12" y1="12" x2="12.01" y2="12" />
+          <line x1="8" y1="16" x2="8.01" y2="16" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </symbol>
+        <symbol id="i-file-text" viewBox="0 0 24 24">
+          <path d="M6 3h8l4 4v14H6z" />
+          <polyline points="14,3 14,7 18,7" />
+          <line x1="9" y1="12" x2="15" y2="12" />
+          <line x1="9" y1="16" x2="15" y2="16" />
+          <line x1="9" y1="8.5" x2="11.5" y2="8.5" />
+        </symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24">
+          <path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17a1.8 1.8 0 0 0 2.6 2.6l4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.6-2.6z" />
+        </symbol>
+        <symbol id="i-award" viewBox="0 0 24 24">
+          <circle cx="12" cy="9" r="5.5" />
+          <polyline points="9,14 7.5,21 12,18.5 16.5,21 15,14" />
+          <polyline points="9.8,9.2 11.3,10.7 14.3,7.7" />
+        </symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24">
+          <rect x="3" y="7.5" width="18" height="12.5" rx="1.8" />
+          <path d="M8.5 7.5V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5v2" />
+          <line x1="3" y1="12.5" x2="21" y2="12.5" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="11" height="11" rx="1.5" />
+          <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
         </symbol>
       </defs>
     </svg>
