@@ -1,15 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/icons/Icon";
 import { discountPercent, formatPercent, formatToman } from "@/lib/format";
-import { isSvgPath } from "@/lib/image";
+import { ProductPhotos } from "@/components/product/ProductPhotos";
 import { siteConfig, whatsappHref } from "@/lib/site-config";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ product, compact = false }: { product: Product; compact?: boolean }) {
   const href = `/product/${product.slug}`;
   const onSale = product.price > 0 && !!product.regularPrice && product.regularPrice > product.price;
-  const image = product.images[0];
 
   const [model, ...configuration] = product.name.split(" | ");
   const specs = compact && configuration.length
@@ -21,18 +19,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
   return (
     <article className={compact ? "card card-compact" : "card"}>
       <div className="card-media">
-        {image ? (
-          <Image
-            src={image}
-            alt={product.name}
-            fill
-            sizes="(max-width: 1080px) 50vw, (max-width: 1280px) 25vw, 300px"
-            style={{ objectFit: "contain" }}
-            unoptimized={isSvgPath(image)}
-          />
-        ) : (
-          <Icon name={product.icon} />
-        )}
+        <ProductPhotos key={product.id} images={product.images} name={product.name} icon={product.icon} />
         {!compact && (
           <div className="card-badges">
             {onSale && <span className="badge badge-sale">{formatPercent(discountPercent(product.regularPrice!, product.price))} تخفیف</span>}

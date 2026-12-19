@@ -1,18 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { StarRating } from "@/components/ui/StarRating";
 import { discountPercent, formatPercent, formatToman, toPersianDigits } from "@/lib/format";
-import { isSvgPath } from "@/lib/image";
+import { ProductPhotos } from "@/components/product/ProductPhotos";
 import { siteConfig, whatsappHref } from "@/lib/site-config";
 import type { Product } from "@/lib/types";
 
 type Tab = "desc" | "specs" | "reviews";
 
 export function ProductDetail({ product }: { product: Product }) {
-  const [activeImage, setActiveImage] = useState(0);
   const [variants, setVariants] = useState<Record<string, string>>(() =>
     Object.fromEntries((product.variants ?? []).map((g) => [g.label, g.options[0]]))
   );
@@ -33,40 +31,11 @@ export function ProductDetail({ product }: { product: Product }) {
     `تعداد: ${toPersianDigits(quantity)}`,
     `${siteConfig.url}/product/${product.slug}`,
   ].join("\n");
-  const images = product.images.length > 0 ? product.images : [null];
 
   return (
     <>
       <div className="pdp-layout">
-        <div className="bracket">
-          <div className="gallery-main">
-            {images[activeImage] ? (
-              <Image
-                src={images[activeImage]!}
-                alt={product.name}
-                fill
-                sizes="(max-width: 1080px) 100vw, 50vw"
-                style={{ objectFit: "cover" }}
-                unoptimized={isSvgPath(images[activeImage]!)}
-              />
-            ) : (
-              <Icon name={product.icon} />
-            )}
-          </div>
-          {images.length > 1 && (
-            <div className="gallery-thumbs">
-              {images.map((src, i) => (
-                <button key={i} type="button" className={i === activeImage ? "is-active" : undefined} onClick={() => setActiveImage(i)}>
-                  {src ? (
-                    <Image src={src} alt="" width={70} height={70} style={{ objectFit: "cover" }} unoptimized={isSvgPath(src)} />
-                  ) : (
-                    <Icon name={product.icon} />
-                  )}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <ProductPhotos key={product.id} images={product.images} name={product.name} icon={product.icon} gallery />
 
         <div className="pdp-info">
           {product.sku && (
